@@ -1,0 +1,66 @@
+{
+  "name": "pi-strata-harness",
+  "version": "0.1.0",
+  "description": "Telemetry-driven subagent orchestrator, prefix-invariant observation offload, and artifact-anchored ckpt=0 compaction for Pi on local Strata / hybrid MoE inference engines.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Michal Tuszynski",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/srgtuszy/pi-strata-harness.git"
+  },
+  "homepage": "https://github.com/srgtuszy/pi-strata-harness",
+  "bugs": {
+    "url": "https://github.com/srgtuszy/pi-strata-harness/issues"
+  },
+  "files": [
+    "extensions",
+    "src",
+    "agents",
+    "prompts",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "pi-package",
+    "strata",
+    "local-llm",
+    "context-compression",
+    "compaction",
+    "subagents",
+    "moe"
+  ],
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "pi": {
+    "extensions": [
+      "./extensions/index.ts"
+    ],
+    "prompts": [
+      "./prompts/*.md"
+    ]
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --experimental-strip-types --test test/*.test.ts",
+    "check": "npm run typecheck && npm test"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-agent-core": "*",
+    "@earendil-works/pi-ai": "*",
+    "@earendil-works/pi-coding-agent": "*",
+    "@earendil-works/pi-tui": "*",
+    "typebox": "*"
+  },
+  "devDependencies": {
+    "@earendil-works/pi-agent-core": "^1.6.0",
+    "@earendil-works/pi-ai": "^1.6.0",
+    "@earendil-works/pi-coding-agent": "^1.6.0",
+    "@earendil-works/pi-tui": "^1.6.0",
+    "@types/node": "^22.19.19",
+    "typebox": "1.3.27",
+    "typescript": "^6.0.3"
+  }
+}
